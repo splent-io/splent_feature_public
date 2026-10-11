@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "splent_feature_public"
-version = "1.7.3"
+version = "1.8.0"
 requires-python = ">=3.13"
 license = "LGPL-3.0-or-later"
 license-files = ["COPYING", "COPYING.LESSER"]
@@ -33,7 +33,7 @@ archetype = "light"
 
 [tool.splent.contract.provides]
 routes     = ["/"]
-blueprints = []
+blueprints = ["public_bp"]
 models     = []
 commands   = []
 hooks      = ["layout.sidebar.top"]
@@ -52,4 +52,4 @@ services  = []
 templates = ["public/index.html"]
 models    = []
 hooks     = ["home.hero", "home.section", "layout.sidebar.top"]
-routes    = false
+routes    = true

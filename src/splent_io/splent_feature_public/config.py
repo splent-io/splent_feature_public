@@ -1,0 +1,24 @@
+"""
+public feature configuration.
+
+Injects environment variables into Flask app.config.
+Add your feature's env vars here so the framework can track them.
+
+To regenerate from source code: splent feature:inject-config splent_feature_public
+"""
+
+import os
+
+
+def inject_config(app):
+    # The "Home" entry this feature puts at the top of the product sidebar.
+    # A product whose logo already leads home turns it off here instead of
+    # removing the callback by name. An unset or empty value keeps the entry,
+    # which is what every product got before the setting existed, so a blank
+    # line in a .env cannot quietly remove it. A value the product's own
+    # config.py already set is kept unless the environment says otherwise.
+    home_link = os.getenv("PUBLIC_SIDEBAR_HOME_LINK", "").strip().lower()
+    if home_link:
+        app.config["PUBLIC_SIDEBAR_HOME_LINK"] = home_link not in ("0", "false", "no")
+    else:
+        app.config.setdefault("PUBLIC_SIDEBAR_HOME_LINK", True)

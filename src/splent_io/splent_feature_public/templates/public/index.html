@@ -54,8 +54,24 @@
 
 {# Sections contributed by content features (upcoming events, partners,
    latest photos…), rendered in their registered order. A product with no
-   content features still gets the SITE_* fallbacks below. #}
-{% for hook in get_template_hooks("home.section") %}{{ hook() | safe }}{% endfor %}
+   content features still gets the SITE_* fallbacks below.
+
+   A feature with something to show beside the sections rather than among
+   them (counters, a call to action) contributes to home.aside. Only then
+   does the home split into the sections and a narrower column next to them,
+   stacked on small screens (assets/css/home.css). When nothing renders in
+   home.aside the sections keep the full width, exactly as before the slot
+   existed. #}
+{% set home_sections = render_template_hooks("home.section") %}
+{% set home_aside = render_template_hooks("home.aside") %}
+{% if home_aside %}
+<div class="container home-columns{% if not home_sections %} home-columns--aside-only{% endif %}">
+    {% if home_sections %}<div class="home-columns__main">{{ home_sections }}</div>{% endif %}
+    <aside class="home-columns__aside">{{ home_aside }}</aside>
+</div>
+{% else %}
+{{ home_sections }}
+{% endif %}
 
 {% if site.sponsors %}
 <section class="container section">

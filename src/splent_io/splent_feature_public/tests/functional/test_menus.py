@@ -7,16 +7,18 @@ product drops it by key like any other entry. The setting still leaves it
 out, with a warning that 2.0 removes it.
 
 The product under test may set PUBLIC_SIDEBAR_HOME_LINK or hide Home, so
-each test registers the entry itself into a copy of the registry.
+most tests register the entry themselves into a copy of the registry. One
+reads the registry the app under test was built with, to check that
+init_feature registered Home as the product's setting asks.
 """
 
 import logging
 
 import pytest
 from splent_framework.nav import menu_registry
-from splent_framework.nav.menu_registry import menu_sections
+from splent_framework.nav.menu_registry import get_menu_items, menu_sections
 
-from splent_io.splent_feature_public import register_menus
+from splent_io.splent_feature_public import init_feature, register_menus
 
 
 class _App:
@@ -42,6 +44,19 @@ def test_home_is_registered_first_in_the_site_section(registry):
     assert home.order == 0
     assert home.endpoint == "public.index"
     assert home.icon == "home"
+
+
+@pytest.mark.parametrize("home_link", [True, False])
+def test_init_feature_registers_home_unless_the_setting_is_off(registry, home_link):
+    init_feature(_App(PUBLIC_SIDEBAR_HOME_LINK=home_link))
+
+    assert ("home" in registry) is home_link
+
+
+def test_the_app_under_test_has_home_as_its_product_set_it(test_app):
+    keys = {item.key for item in get_menu_items()}
+
+    assert ("home" in keys) is bool(test_app.config["PUBLIC_SIDEBAR_HOME_LINK"])
 
 
 def test_without_the_setting_home_is_registered(registry):

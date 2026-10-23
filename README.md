@@ -17,7 +17,7 @@ the source.
 | `home.hero` | The whole hero. Only for a feature that owns the headline moment (an edition, a campaign). When nothing renders, the home draws its own hero from `SITE_*`. |
 | `home.section` | Full-width sections (upcoming events, partners, latest posts), in their registered `order`. |
 | `home.aside` | A narrower column beside the sections (counters, a call to action). Optional. |
-| `layout.sidebar.top` | Filled by this feature with the "Home" entry of the product sidebar. |
+| `layout.sidebar.top` | Filled by this feature with the "Home" entry of the product sidebar, for one more minor (see [Menus](#menus)). |
 
 ```
  no home.aside                    something in home.aside
@@ -59,6 +59,32 @@ the split with the `--home-columns` custom property.
 .home-columns { --home-columns: minmax(0, 1fr) 20rem; }
 ```
 
+## Menus
+
+public registers Home in the framework's menu registry.
+
+| Key | Section | Order | Icon | Opens | Shown to |
+|---|---|---|---|---|---|
+| `home` | `site` | 0 | `home` | `/` | Everyone |
+
+`site` is the section for visitors and accounts alike, at the top of the
+sidebar and without a heading, so Home comes before every other entry of
+the site. A product whose logo already leads to the home page leaves it out
+by key, like any other entry.
+
+```toml
+# the product's pyproject.toml
+[tool.splent.layout.menu]
+hide = ["home"]
+```
+
+For one minor Home is still drawn in `layout.sidebar.top` as well, for the
+shells that fill their sidebar from hooks. A shell draws the registry or
+those slots, never both, or Home shows twice.
+
+The home page extends `shell('public')`, so a product that points the
+public shell at another layout (`SPLENT_SHELL_PUBLIC`) moves it too.
+
 ## Configuration
 
 Declared in `[tool.splent.config]`. A product overrides them in its own
@@ -66,13 +92,7 @@ Declared in `[tool.splent.config]`. A product overrides them in its own
 
 | Key | Default | What it does |
 |---|---|---|
-| `PUBLIC_SIDEBAR_HOME_LINK` | `true` | Shows the "Home" entry at the top of the product sidebar. A product whose logo already leads to the home page sets it to `false`. |
-
-```toml
-# the product's pyproject.toml
-[tool.splent.config]
-PUBLIC_SIDEBAR_HOME_LINK = false
-```
+| `PUBLIC_SIDEBAR_HOME_LINK` | `true` | Deprecated, and 2.0 removes it. `false` leaves Home out of `layout.sidebar.top` and out of the menu registry, and logs a warning at startup. Use `hide = ["home"]` instead. |
 
 ## Use it in a product
 

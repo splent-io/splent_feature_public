@@ -3,6 +3,10 @@ from flask import current_app, url_for
 
 
 def home_sidebar_link():
+    # The menu registry has Home too (see register_menus). This hook stays
+    # for one minor, for the shells that still fill their sidebar from
+    # layout.sidebar.top; a shell draws one or the other.
+    #
     # Off when the product sets PUBLIC_SIDEBAR_HOME_LINK to false, typically
     # because its logo already links the home page. Returning nothing keeps
     # the callback in the slot, so other features' entries keep their place.

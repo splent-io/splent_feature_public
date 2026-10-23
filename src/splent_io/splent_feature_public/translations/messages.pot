@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-08-16 11:24+0000\n"
+"POT-Creation-Date: 2026-10-23 10:19+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,6 +16,10 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
+
+#: src/splent_io/splent_feature_public/__init__.py:43
+msgid "Home"
+msgstr ""
 
 #: src/splent_io/splent_feature_public/templates/public/index.html:22
 msgid "days"
@@ -33,7 +37,7 @@ msgstr ""
 msgid "sec"
 msgstr ""
 
-#: src/splent_io/splent_feature_public/templates/public/index.html:87
+#: src/splent_io/splent_feature_public/templates/public/index.html:103
 msgid "Learn more"
 msgstr ""
 

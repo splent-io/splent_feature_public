@@ -1,4 +1,8 @@
-"""How PUBLIC_SIDEBAR_HOME_LINK is read from the environment."""
+"""How PUBLIC_SIDEBAR_HOME_LINK is read from the environment.
+
+The setting is deprecated, and 2.0 removes it. Until then it is read as
+before, and leaves Home out of the menu registry too (see test_menus).
+"""
 
 import pytest
 

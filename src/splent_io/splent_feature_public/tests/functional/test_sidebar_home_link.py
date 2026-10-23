@@ -3,6 +3,10 @@
 A product whose logo already leads home had to remove the callback by name
 to drop the entry. PUBLIC_SIDEBAR_HOME_LINK turns it off instead, and leaves
 the rest of the slot alone.
+
+The hook stays for one minor beside the menu registry's Home (see
+test_menus), for the shells that still draw layout.sidebar.top, and so does
+the setting, which is deprecated.
 """
 
 from flask import render_template_string

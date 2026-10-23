@@ -13,11 +13,13 @@ import os
 def inject_config(app):
     # The "Home" entry this feature puts at the top of the product sidebar.
     # A product whose logo already leads home turns it off here instead of
-    # removing the callback by name. Deprecated: hide = ["home"] in the
-    # product's [tool.splent.layout.menu] replaces it, and 2.0 removes it. An unset or empty value keeps the entry,
-    # which is what every product got before the setting existed, so a blank
-    # line in a .env cannot quietly remove it. A value the product's own
-    # config.py already set is kept unless the environment says otherwise.
+    # removing the callback by name. Deprecated, and 2.0 removes it: once
+    # the product's shell draws the menu registry, hide = ["home"] in its
+    # [tool.splent.layout.menu] replaces it. An unset or empty value keeps
+    # the entry, which is what every product got before the setting
+    # existed, so a blank line in a .env cannot quietly remove it. A value
+    # the product's own config.py already set is kept unless the
+    # environment says otherwise.
     home_link = os.getenv("PUBLIC_SIDEBAR_HOME_LINK", "").strip().lower()
     if home_link:
         app.config["PUBLIC_SIDEBAR_HOME_LINK"] = home_link not in ("0", "false", "no")

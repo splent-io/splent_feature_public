@@ -80,7 +80,9 @@ hide = ["home"]
 
 For one minor Home is still drawn in `layout.sidebar.top` as well, for the
 shells that fill their sidebar from hooks. A shell draws the registry or
-those slots, never both, or Home shows twice.
+those slots, never both, or Home shows twice. `hide` does not reach that
+slot: a product whose shell still draws it leaves Home out with
+`PUBLIC_SIDEBAR_HOME_LINK` (see [Configuration](#configuration)).
 
 The home page extends `shell('public')`, so a product that points the
 public shell at another layout (`SPLENT_SHELL_PUBLIC`) moves it too.
@@ -92,7 +94,7 @@ Declared in `[tool.splent.config]`. A product overrides them in its own
 
 | Key | Default | What it does |
 |---|---|---|
-| `PUBLIC_SIDEBAR_HOME_LINK` | `true` | Deprecated, and 2.0 removes it. `false` leaves Home out of `layout.sidebar.top` and out of the menu registry, and logs a warning at startup. Use `hide = ["home"]` instead. |
+| `PUBLIC_SIDEBAR_HOME_LINK` | `true` | Deprecated, and 2.0 removes it. `false` leaves Home out of `layout.sidebar.top` and out of the menu registry, and logs a warning at startup. Once the product's shell draws the menu registry, use `hide = ["home"]` instead; a shell that still draws `layout.sidebar.top` needs the setting until then. |
 
 ## Use it in a product
 

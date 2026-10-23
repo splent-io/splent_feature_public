@@ -28,14 +28,17 @@ def register_menus(app):
     A product drops it with hide = ["home"] in its [tool.splent.layout.menu].
     PUBLIC_SIDEBAR_HOME_LINK, which did that for the hook in hooks.py, still
     leaves Home out of the registry too, and says it is deprecated: 2.0
-    removes it.
+    removes it. hide only reaches a shell that draws the registry, so the
+    warning tells a product still on the hook to keep the setting until its
+    shell moves.
     """
     if not app.config.get("PUBLIC_SIDEBAR_HOME_LINK", True):
         logger.warning(
             "PUBLIC_SIDEBAR_HOME_LINK is deprecated and splent_feature_public "
-            "2.0 removes it. To leave Home out of the sidebar, put "
-            'hide = ["home"] in [tool.splent.layout.menu] of the product\'s '
-            "pyproject.toml."
+            "2.0 removes it. Once the product's shell draws the menu "
+            'registry, put hide = ["home"] in [tool.splent.layout.menu] of '
+            "the product's pyproject.toml instead. A shell that still draws "
+            "layout.sidebar.top needs the setting until then."
         )
         return
     register_menu_item(

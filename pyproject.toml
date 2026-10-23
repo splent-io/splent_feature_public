@@ -62,6 +62,6 @@ routes    = true
 [tool.splent.config]
 # The "Home" entry at the top of the product sidebar. A product whose logo
 # already leads to the home page turns it off. Deprecated, and 2.0 removes
-# it: hide = ["home"] in the product's [tool.splent.layout.menu] does the
-# same for the menu registry.
+# it: once the product's shell draws the menu registry, hide = ["home"] in
+# its [tool.splent.layout.menu] does the same. Until then keep the setting.
 PUBLIC_SIDEBAR_HOME_LINK = true

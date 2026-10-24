@@ -1,6 +1,9 @@
 {% extends shell('public') %}
 
-{% block title %}{{ site.name }} — {{ site.tagline }}{% endblock %}
+{#- The page's title, which the shell writes into <title> and, in an app
+    shell, into the heading of the page: PUBLIC_HOME_TITLE when the product
+    names its home, the site's name and tagline otherwise. #}
+{% block title %}{% if config.PUBLIC_HOME_TITLE %}{{ config.PUBLIC_HOME_TITLE }}{% else %}{{ site.name }} — {{ site.tagline }}{% endif %}{% endblock %}
 
 {% block hero %}
 {# A feature that owns the headline moment (an edition, a campaign) renders

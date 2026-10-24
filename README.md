@@ -95,6 +95,13 @@ Declared in `[tool.splent.config]`. A product overrides them in its own
 | Key | Default | What it does |
 |---|---|---|
 | `PUBLIC_SIDEBAR_HOME_LINK` | `true` | Deprecated, and 2.0 removes it. `false` leaves Home out of `layout.sidebar.top` and out of the menu registry, and logs a warning at startup. Once the product's shell draws the menu registry, use `hide = ["home"]` instead; a shell that still draws `layout.sidebar.top` needs the setting until then. |
+| `PUBLIC_HOME_TITLE` | `""` | The home page's title, which the shell writes into `<title>` and, in an app shell, into the heading of the page. Empty keeps the site's name and tagline (`SITE_NAME` — `SITE_TAGLINE`, or what the Appearance panel says), the title the home always had. A product whose home leads with something else names it here. |
+
+```toml
+# the product's pyproject.toml
+[tool.splent.config]
+PUBLIC_HOME_TITLE = "Top datasets with the most feature models"
+```
 
 ## Use it in a product
 

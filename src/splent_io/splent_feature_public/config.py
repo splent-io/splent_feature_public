@@ -25,3 +25,16 @@ def inject_config(app):
         app.config["PUBLIC_SIDEBAR_HOME_LINK"] = home_link not in ("0", "false", "no")
     else:
         app.config.setdefault("PUBLIC_SIDEBAR_HOME_LINK", True)
+
+    # The home page's title, in the browser tab and in the heading a shell
+    # draws for the page (the band of an app shell). Empty keeps the site's
+    # name and tagline, the title every home had before the setting, so a
+    # product that says nothing sees no change. A product whose home leads
+    # with something else, a list of its top items say, names it after that.
+    # A value the product's own config.py already set is kept unless the
+    # environment says otherwise.
+    home_title = os.getenv("PUBLIC_HOME_TITLE", "").strip()
+    if home_title:
+        app.config["PUBLIC_HOME_TITLE"] = home_title
+    else:
+        app.config.setdefault("PUBLIC_HOME_TITLE", "")

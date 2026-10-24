@@ -49,7 +49,7 @@ docker     = []
 
 [tool.splent.contract.requires]
 features = []
-env_vars = ["PUBLIC_SIDEBAR_HOME_LINK"]
+env_vars = ["PUBLIC_HOME_TITLE", "PUBLIC_SIDEBAR_HOME_LINK"]
 signals  = []
 
 [tool.splent.contract.extensible]
@@ -66,3 +66,7 @@ routes    = true
 # it: once the product's shell draws the menu registry, hide = ["home"] in
 # its [tool.splent.layout.menu] does the same. Until then keep the setting.
 PUBLIC_SIDEBAR_HOME_LINK = true
+# The home page's title, in the browser tab and in the heading a shell draws
+# for the page. Empty keeps the site's name and tagline (SITE_NAME and
+# SITE_TAGLINE, or what the Appearance panel says), as before the setting.
+PUBLIC_HOME_TITLE = ""

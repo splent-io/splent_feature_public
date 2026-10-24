@@ -70,3 +70,14 @@ PUBLIC_SIDEBAR_HOME_LINK = true
 # for the page. Empty keeps the site's name and tagline (SITE_NAME and
 # SITE_TAGLINE, or what the Appearance panel says), as before the setting.
 PUBLIC_HOME_TITLE = ""
+
+# ── Parameters ────────────────────────────────────────────────────────────
+# The type of each key above, which product:validate checks a product's
+# value against and the framework (1.22.0 and later) resolves at boot:
+# default < product < environment, a value of the wrong type stopping the
+# start instead of falling back to the default. An older framework ignores
+# it. derivation: the product decides it, and an environment that changes
+# it is drift.
+[tool.splent.config_schema]
+PUBLIC_SIDEBAR_HOME_LINK = { type = "bool", bind = "derivation", help = "The Home entry at the top of the product sidebar. Deprecated: hide home in [tool.splent.layout.menu] instead." }
+PUBLIC_HOME_TITLE = { type = "str", bind = "derivation", help = "The home page's title. Empty keeps the site's name and tagline." }

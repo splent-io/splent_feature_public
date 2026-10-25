@@ -10,6 +10,28 @@ requires is listed in the `[tool.splent.contract]` section of
 `pyproject.toml`, which `splent feature:contract --write` keeps in sync with
 the source.
 
+## The home's sections
+
+In order, from `templates/public/index.html`:
+
+| Section | Comes from | Shown when |
+|---|---|---|
+| Hero | `home.hero`, else the shell's own from `site.*`: the name, the tagline, the eyebrow (`SITE_HERO_EYEBROW`, or the edition, dates and venue of `SITE_EVENT` with its countdown) and the buttons (`SITE_HERO_ACTIONS`) | Always |
+| Highlights | `SITE_HIGHLIGHTS`, under `SITE_HIGHLIGHTS_TITLE` | Set |
+| Feature sections, and the aside | `home.section`, `home.aside` | A feature contributes |
+| Sponsors | `SITE_SPONSORS`, a logo wall under `SITE_SPONSORS_TITLE` | Set |
+| Gallery | `SITE_GALLERY`, static images under `SITE_GALLERY_TITLE`, which open in the theme's lightbox | Set |
+| Call to action | `SITE_CTA` | It has a `title` |
+
+The theme builds the `site` object these come from, and its README lists
+the shape of each key. What changes from one edition to the next belongs in
+a feature with an admin screen, never in configuration. Brand copy that
+reads the same for every edition (the name, the tagline, the highlights,
+the hero's buttons, the closing call to action) belongs in `SITE_*`. So the
+same template serves a conference site with a countdown, a programme and a
+sponsor strip, and a lab's landing with highlights, projects and a call to
+action, by choosing features, `SITE_*` values and a skin.
+
 ## Slots
 
 | Slot | What goes in it |
